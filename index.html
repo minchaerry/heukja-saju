@@ -361,6 +361,17 @@
   .order-summary{border:1.5px dashed var(--ink);border-radius:12px;padding:16px 18px;background:var(--wash);
     font-size:16px;line-height:1.75;white-space:pre-wrap;word-break:break-word;margin:16px 0}
 
+  /* ---------- 크로스셀 · 도화 연애사주 ---------- */
+  .xstrip-wrap{max-width:1120px;margin:0 auto;padding:0 20px 56px}
+  .xstrip{display:flex;align-items:center;gap:12px;padding:16px 20px;border:2px solid var(--ink);border-radius:14px;
+    background:#fff;text-decoration:none;color:var(--ink);transition:border-color .12s}
+  .xstrip:hover{border-color:var(--red)}
+  .xstrip b{font-family:var(--serif);font-size:16.5px;font-weight:900;color:var(--red-text);white-space:nowrap}
+  .xstrip span{flex:1;font-size:15.5px;color:var(--gray);line-height:1.5}
+  .xstrip i{font-style:normal;font-weight:800;font-size:18px;color:var(--red)}
+  .cross-card .btn{margin-top:6px}
+  @media(max-width:640px){.xstrip-wrap{padding:0 18px 44px}.xstrip{padding:14px 16px;gap:10px}.xstrip b{font-size:15.5px}.xstrip span{font-size:14.5px}}
+
   /* ---------- 휴대폰에서 더 크게 ---------- */
   @media(max-width:640px){
     body{font-size:16.5px;line-height:1.8}
@@ -652,7 +663,7 @@
             <li>분기별 돈·직장 체크포인트</li>
             <li>PDF 리포트 발송</li>
           </ul>
-          <button class="btn btn-white order-btn" type="button" data-report="2027 신년 리포트" data-price="5,900원">리포트 신청하기</button>
+          <a class="btn btn-white order-btn" href="https://smartstore.naver.com/minchaerry/products/13942961765" target="_blank" rel="noopener noreferrer">리포트 구매하기</a>
         </article>
         <article class="price-card featured">
           <span class="p-badge">가장 많이 선택</span>
@@ -666,7 +677,7 @@
             <li>질문 2개에 대한 맞춤 답변</li>
             <li>PDF 리포트 발송</li>
           </ul>
-          <button class="btn btn-red order-btn" type="button" data-report="돈·직장 심층 리포트" data-price="9,900원">리포트 신청하기</button>
+          <a class="btn btn-red order-btn" href="https://smartstore.naver.com/minchaerry/products/13942966705" target="_blank" rel="noopener noreferrer">리포트 구매하기</a>
         </article>
         <article class="price-card">
           <span class="p-badge">2,900원 할인</span>
@@ -680,10 +691,10 @@
             <li>질문 4개에 대한 맞춤 답변</li>
             <li>PDF 리포트 발송</li>
           </ul>
-          <button class="btn btn-white order-btn" type="button" data-report="흑자 풀 패키지" data-price="12,900원">리포트 신청하기</button>
+          <a class="btn btn-white order-btn" href="https://smartstore.naver.com/minchaerry/products/13942973849" target="_blank" rel="noopener noreferrer">리포트 구매하기</a>
         </article>
       </div>
-      <p class="price-note">어떤 리포트를 고를지 모르겠다면, 무료 풀이에서 가장 궁금했던 축부터 보세요. 2027년 흐름만 궁금하면 신년 리포트, 수입과 커리어 방향까지 정하고 싶으면 심층 리포트가 맞아요.</p>
+      <p class="price-note">어떤 리포트를 고를지 모르겠다면, 무료 풀이에서 가장 궁금했던 축부터 보세요. 2027년 흐름만 궁금하면 신년 리포트, 수입과 커리어 방향까지 정하고 싶으면 심층 리포트가 맞아요. 결제는 네이버 스마트스토어에서 진행돼요.</p>
     </div>
   </section>
 
@@ -712,11 +723,15 @@
       </details>
       <details>
         <summary>입력한 생년월일은 어디에 저장되나요?</summary>
-        <p>저장되지 않습니다. 모든 계산은 지금 보고 계신 페이지 안에서만 이뤄지고, 페이지를 닫으면 사라져요. 리포트를 신청하실 때만 신청 문구에 담긴 내용을 직접 보내주시는 방식입니다.</p>
+        <p>저장되지 않습니다. 모든 계산은 지금 보고 계신 페이지 안에서만 이뤄지고, 페이지를 닫으면 사라져요. 유료 리포트는 네이버 스마트스토어에서 결제하신 뒤, 주문할 때 남겨주신 정보로 제작해 보내드려요.</p>
       </details>
     </div>
   </section>
 </main>
+
+<div class="xstrip-wrap">
+  <a class="xstrip" href="https://dohwasaju.kr" target="_blank" rel="noopener noreferrer"><b>도화 연애사주</b><span>연애운·궁합 무료로 보기</span><i>→</i></a>
+</div>
 
 <footer>
   <div class="wrap">
@@ -730,23 +745,11 @@
   </div>
 </footer>
 
-<dialog id="orderDialog" aria-labelledby="orderTitle">
-  <div class="dialog-in">
-    <h3 id="orderTitle">리포트 신청</h3>
-    <p>아래 신청 문구를 복사해서 보내주시면, 확인 후 결제 방법과 발송 일정을 안내해드립니다. 무료 풀이를 먼저 보셨다면 결과 요약이 함께 담겨요.</p>
-    <div class="order-summary" id="orderSummary"></div>
-    <div class="close-row">
-      <button class="btn btn-white" type="button" data-close>닫기</button>
-      <button class="btn btn-red" type="button" id="copyOrderBtn">신청 문구 복사하기</button>
-    </div>
-  </div>
-</dialog>
-
 <dialog id="termsDialog" aria-labelledby="termsTitle">
   <div class="dialog-in">
     <h3 id="termsTitle">이용약관·환불 규정</h3>
     <p>흑자사주의 무료 풀이와 유료 리포트는 전통 명리학을 바탕으로 한 참고용 콘텐츠입니다. 풀이 결과는 미래를 보장하지 않으며, 이를 근거로 한 투자·이직·사업 결정의 결과에 대해 책임지지 않습니다.</p>
-    <p>유료 리포트는 신청 확인 후 제작이 시작되며, 제작이 시작된 이후에는 디지털 콘텐츠의 특성상 환불이 제한될 수 있습니다. 제작 시작 전 취소는 전액 환불됩니다.</p>
+    <p>유료 리포트는 네이버 스마트스토어에서 결제하신 뒤 제작이 시작되며, 제작이 시작된 이후에는 디지털 콘텐츠의 특성상 환불이 제한될 수 있습니다. 제작 시작 전 취소는 전액 환불됩니다. 스마트스토어의 결제·취소·환불 절차를 함께 따릅니다.</p>
     <div class="close-row"><button class="btn btn-black" type="button" data-close>확인</button></div>
   </div>
 </dialog>
@@ -755,7 +758,7 @@
   <div class="dialog-in">
     <h3 id="privacyTitle">개인정보처리방침</h3>
     <p>무료 풀이에 입력하신 이름·생년월일시 등은 페이지 안에서만 계산되며 서버에 저장되거나 외부로 전송되지 않습니다.</p>
-    <p>유료 리포트 신청 시 보내주신 정보는 리포트 제작과 발송 목적으로만 사용되며, 발송 완료 후 지체 없이 파기합니다.</p>
+    <p>유료 리포트 결제 시 네이버 스마트스토어를 통해 전달되는 주문 정보와, 제작을 위해 보내주신 정보는 리포트 제작과 발송 목적으로만 사용되며, 발송 완료 후 지체 없이 파기합니다.</p>
     <div class="close-row"><button class="btn btn-black" type="button" data-close>확인</button></div>
   </div>
 </dialog>
@@ -768,6 +771,13 @@
   function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
   function mod(n,m){ return ((n%m)+m)%m; }
   function clamp(n,a,b){ return Math.max(a,Math.min(b,Math.round(n))); }
+
+  /* ---------- 유료 리포트 판매처 (네이버 스마트스토어) ---------- */
+  var STORE={
+    year:"https://smartstore.naver.com/minchaerry/products/13942961765",  /* 2027 신년 리포트 5,900원 */
+    deep:"https://smartstore.naver.com/minchaerry/products/13942966705",  /* 돈·직장 심층 리포트 9,900원 */
+    full:"https://smartstore.naver.com/minchaerry/products/13942973849"   /* 흑자 풀 패키지 12,900원 */
+  };
 
   /* ---------- 기본 데이터 ---------- */
   var STEMS = [
@@ -1457,10 +1467,17 @@
       '<p style="margin-top:20px;color:#33332e;font-size:15.5px">이 풀이는 전통 명리학의 관점에서 흐름을 참고하는 자료예요. 이직과 투자의 결정은 현실의 조건을 먼저 확인해주세요.</p>'+
     '</article>';
 
+    html+='<article class="r-card cross-card">'+
+      '<span class="r-tag" style="color:var(--red-text)"><span class="dot"></span>도화 연애사주</span>'+
+      '<h2 style="margin-bottom:14px">돈은 잡았으니,<br>연애운도 볼까요</h2>'+
+      '<p>흑자사주가 돈과 직장을 봤다면, 좋아하는 사람과의 흐름·궁합은 〈도화 연애사주〉에서 봐요. 무료 풀이로 오늘의 연애 기운부터 확인할 수 있어요.</p>'+
+      '<a class="btn btn-red" href="https://dohwasaju.kr" target="_blank" rel="noopener noreferrer">도화 연애사주 무료 풀이 →</a>'+
+    '</article>';
+
     html+='<div class="result-actions">'+
       '<button class="btn btn-black" type="button" id="copyBtn">결과 요약 복사하기</button>'+
       '<button class="btn btn-white" type="button" id="againBtn">다시 입력하기</button>'+
-      '<button class="btn btn-red order-btn" type="button" data-report="돈·직장 심층 리포트" data-price="9,900원">심층 리포트 신청하기 · 9,900원</button>'+
+      '<a class="btn btn-red" href="'+STORE.deep+'" target="_blank" rel="noopener noreferrer">심층 리포트 구매하기 · 9,900원</a>'+
     '</div><div class="toast" id="toast" role="status"></div>';
 
     var box=$("#result");
@@ -1472,7 +1489,6 @@
       setStep(1);
       $("#start").scrollIntoView({behavior:"smooth"});
     });
-    bindOrderButtons(box);
     box.scrollIntoView({behavior:"smooth",block:"start"});
   }
 
@@ -1501,29 +1517,6 @@
     copyText(summaryText(r), function(){
       var t=$("#toast");
       if(t){ t.textContent="결과 요약을 복사했어요. 원하는 곳에 붙여넣어 보관하세요."; t.classList.add("show"); }
-    });
-  }
-
-  /* ---------- 리포트 신청 ---------- */
-  function bindOrderButtons(root){
-    $$(".order-btn",root||document).forEach(function(b){
-      if(b.dataset.bound) return;
-      b.dataset.bound="1";
-      b.addEventListener("click",function(){
-        var report=b.getAttribute("data-report"), price=b.getAttribute("data-price");
-        var lines=["[흑자사주 리포트 신청]","리포트: "+report+" ("+price+")"];
-        if(state.lastResult && !state.sample){
-          lines.push("", summaryText(state.lastResult));
-          var inp=state.lastResult.input;
-          lines.push("생년월일: "+inp.birth.y+"-"+inp.birth.m+"-"+inp.birth.d+(inp.hour==null?" (시간 모름)":" "+inp.hour+"시 전후"));
-          if(inp.question) lines.push("질문: "+inp.question);
-        }else{
-          lines.push("","이름 / 생년월일시 / 궁금한 점을 함께 적어주세요.");
-        }
-        $("#orderSummary").textContent=lines.join("\n");
-        var dlg=$("#orderDialog");
-        if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
-      });
     });
   }
 
@@ -1601,13 +1594,6 @@
     $("#sampleBtnTop").addEventListener("click",function(){
       $("#start").scrollIntoView({behavior:"smooth"});
       setTimeout(function(){ run(true); },450);
-    });
-    bindOrderButtons(document);
-    $("#copyOrderBtn").addEventListener("click",function(){
-      copyText($("#orderSummary").textContent,function(){
-        $("#copyOrderBtn").textContent="복사했어요";
-        setTimeout(function(){ $("#copyOrderBtn").textContent="신청 문구 복사하기"; },1800);
-      });
     });
     $$("dialog [data-close]").forEach(function(b){
       b.addEventListener("click",function(){ b.closest("dialog").close(); });
